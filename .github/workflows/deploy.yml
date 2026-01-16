@@ -1,0 +1,31 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - source # Change this to your source code branch name (e.g., 'main' or 'master')
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js ⚙️
+        uses: actions/setup-node@v3
+        with:
+          node-version: '10.13.0'
+
+      - name: Install Dependencies 📦
+        run: yarn install # Your project uses yarn
+
+      - name: Build 🏗️
+        run: npm run build # Runs 'gatsby build'
+
+      - name: Deploy 🚀
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          publish_branch: main # For username.github.io repos, this must be 'main'
