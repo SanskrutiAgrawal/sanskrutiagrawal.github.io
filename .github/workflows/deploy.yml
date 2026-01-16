@@ -20,7 +20,7 @@ jobs:
       - name: Install & Build 🏗️
         run: |
           yarn install
-          npm run build
+          npm run build --prefix-paths
 
       - name: Deploy 🚀
         uses: peaceiris/actions-gh-pages@v3
