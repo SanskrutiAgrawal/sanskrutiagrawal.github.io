@@ -35,7 +35,9 @@ const StyledLogo = styled.div`
 `;
 
 const Loader = ({ finishLoading }) => {
-  const animate = () => {
+  const [isMounted, setIsMounted] = useState(false);
+
+  const animate = useCallback(() => {
     const loader = anime.timeline({
       complete: () => finishLoading(),
     });
@@ -49,10 +51,10 @@ const Loader = ({ finishLoading }) => {
         strokeDashoffset: [anime.setDashoffset, 0],
       })
       .add({
-        targets: '#logo text', // Updated target from #B to text
+        targets: '#logo text', 
         duration: 700,
         easing: 'easeInOutQuart',
-        opacity: 1,
+        opacity: [0, 1], // Explicitly fade in the 'S'
       })
       .add({
         targets: '#logo',
@@ -69,20 +71,17 @@ const Loader = ({ finishLoading }) => {
         opacity: 0,
         zIndex: -1,
       });
-  };
-
-  const [isMounted, setIsMounted] = useState(false);
+  }, [finishLoading]);
 
   useEffect(() => {
     const timeout = setTimeout(() => setIsMounted(true), 10);
     animate();
     return () => clearTimeout(timeout);
-  }, []);
+  }, [animate]);
 
   return (
     <StyledContainer className="loader">
       <Helmet bodyAttributes={{ class: `hidden` }} />
-
       <StyledLogo isMounted={isMounted}>
         <IconLoader />
       </StyledLogo>

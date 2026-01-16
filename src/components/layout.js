@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { StaticQuery, graphql } from 'gatsby';
+import { StaticQuery, graphql, withPrefix } from 'gatsby';
 import PropTypes from 'prop-types';
 import { Head, Loader, Nav, Social, Email, Footer } from '@components';
 import styled from 'styled-components';
@@ -48,7 +48,8 @@ const StyledContent = styled.div`
 `;
 
 const Layout = ({ children, location }) => {
-  const isHome = location.pathname === '/';
+  // Fix: Use withPrefix to detect home page correctly in production
+  const isHome = location.pathname === withPrefix('/') || location.pathname === '/';
   const [isLoading, setIsLoading] = useState(isHome);
 
   useEffect(() => {
@@ -56,7 +57,7 @@ const Layout = ({ children, location }) => {
       return;
     }
     if (location.hash) {
-      const id = location.hash.substring(1); // location.hash without the '#'
+      const id = location.hash.substring(1);
       setTimeout(() => {
         const el = document.getElementById(id);
         if (el) {
@@ -83,11 +84,10 @@ const Layout = ({ children, location }) => {
       render={({ site }) => (
         <div id="root">
           <Head metadata={site.siteMetadata} />
-
           <GlobalStyle />
-
           <SkipToContent href="#content">Skip to Content</SkipToContent>
 
+          {/* This check now works on GitHub Pages */}
           {isLoading && isHome ? (
             <Loader finishLoading={() => setIsLoading(false)} />
           ) : (
@@ -95,7 +95,6 @@ const Layout = ({ children, location }) => {
               <Nav isHome={isHome} />
               <Social isHome={isHome} />
               <Email isHome={isHome} />
-
               <div id="content">
                 {children}
                 <Footer />
