@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://sanskrutiagrawal.github.io/sitemap.xml
+Host: https://sanskrutiagrawal.github.io
