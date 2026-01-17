@@ -1,8 +1,8 @@
 ---
 date: '2023-01-01'
 title: 'Diabetes Prediction System'
-github: 'https://github.com/SanskrutiAgrawal/SmartDemand'
-external: 'https://github.com/SanskrutiAgrawal/SmartDemand'
+github: 'https://github.com/SanskrutiAgrawal/Diabetes-Prediction-System-Interface'
+external: 'https://github.com/SanskrutiAgrawal/Diabetes-Prediction-System-Interface'
 tech:
   - Python
   - Scikit-learn

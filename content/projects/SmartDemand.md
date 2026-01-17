@@ -10,4 +10,4 @@ tech:
   - Streamlit
 showInProjects: true
 ---
-Built an intelligent forecasting suite integrating classical (Prophet), ML (LightGBM), and deep learning (LSTM) models for end-to-end time-series prediction[cite: 41].Implemented an MLOps pipeline with MLflow to track 100+ experiments[cite: 42].
+Built an intelligent forecasting suite integrating classical (Prophet), ML (LightGBM), and deep learning (LSTM) models for end-to-end time-series prediction. Implemented an MLOps pipeline with MLflow to track 100+ experiments.
